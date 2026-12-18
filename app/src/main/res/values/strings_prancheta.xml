@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="category_artist">Prancheta · desenho</string>
+    <string name="title_artist_mode">Modo artista</string>
+    <string name="summary_artist_mode">Dedos viram gestos de desenho e nunca chegam ao PC como toque. A caneta continua com pressão e inclinação.</string>
+    <string name="title_artist_palm">Rejeição de palma</string>
+    <string name="summary_artist_palm">Ignora os dedos enquanto a S Pen está perto da tela ou acabou de sair.</string>
+    <string name="title_artist_grace">Tempo de bloqueio após a caneta</string>
+    <string name="title_artist_palm_size">Tamanho para considerar palma</string>
+    <string name="title_artist_one_finger">Um dedo move a tela</string>
+    <string name="summary_artist_one_finger">Desligado: um dedo sozinho é ignorado (mais seguro contra palma).</string>
+    <string name="title_artist_rotate">Girar a tela com dois dedos</string>
+    <string name="summary_artist_rotate">Envia Shift + roda do mouse (girar no Clip Studio).</string>
+    <string name="title_artist_zoom_mode">Como fazer o zoom da pinça</string>
+    <string name="title_artist_zoom_step">Sensibilidade do zoom</string>
+    <string name="title_artist_invert_zoom">Inverter direção do zoom</string>
+    <string name="title_artist_invert_rotate">Inverter direção da rotação</string>
+    <string name="title_artist_redo">Atalho de refazer (3 dedos)</string>
+    <string name="title_artist_haptics">Vibrar ao desfazer e refazer</string>
+    <string name="summary_artist_gestures">Os dedos e a palma nunca chegam ao PC. 2 dedos: desfazer · 3 dedos: refazer · 4 dedos: teclado · 5 dedos: menu (troca Photoshop/Clip Studio) · arrastar com 2 dedos: mover a tela · pinça: zoom</string>
+    <string name="title_artist_gestures">Gestos</string>
+    <string name="title_artist_app">Programa de desenho</string>
+
+    <string-array name="artist_app_names">
+        <item>Photoshop</item>
+        <item>Clip Studio</item>
+        <item>Personalizado (usar os ajustes abaixo)</item>
+    </string-array>
+    <string-array name="artist_app_values" translatable="false">
+        <item>photoshop</item>
+        <item>clip</item>
+        <item>custom</item>
+    </string-array>
+
+    <string-array name="artist_grace_names">
+        <item>Curto (0,3 s)</item>
+        <item>Normal (0,6 s)</item>
+        <item>Longo (1 s)</item>
+        <item>Muito longo (1,5 s)</item>
+    </string-array>
+    <string-array name="artist_grace_values" translatable="false">
+        <item>300</item>
+        <item>600</item>
+        <item>1000</item>
+        <item>1500</item>
+    </string-array>
+
+    <string-array name="artist_palm_size_names">
+        <item>Desligado</item>
+        <item>Tolerante (20 mm)</item>
+        <item>Normal (16 mm)</item>
+        <item>Rígido (12 mm)</item>
+    </string-array>
+    <string-array name="artist_palm_size_values" translatable="false">
+        <item>0</item>
+        <item>20</item>
+        <item>16</item>
+        <item>12</item>
+    </string-array>
+
+    <string-array name="artist_zoom_mode_names">
+        <item>Roda do mouse (Clip Studio, Krita)</item>
+        <item>Ctrl + roda</item>
+        <item>Alt + roda (Photoshop)</item>
+        <item>Atalhos Ctrl + e Ctrl −</item>
+    </string-array>
+    <string-array name="artist_zoom_mode_values" translatable="false">
+        <item>wheel</item>
+        <item>ctrl_wheel</item>
+        <item>alt_wheel</item>
+        <item>keys</item>
+    </string-array>
+
+    <string-array name="artist_zoom_step_names">
+        <item>Alta</item>
+        <item>Normal</item>
+        <item>Baixa</item>
+    </string-array>
+    <string-array name="artist_zoom_step_values" translatable="false">
+        <item>8</item>
+        <item>15</item>
+        <item>25</item>
+    </string-array>
+
+    <string-array name="artist_redo_names">
+        <item>Ctrl + Y (Clip Studio)</item>
+        <item>Ctrl + Shift + Z (Krita, Photoshop)</item>
+    </string-array>
+    <string-array name="artist_redo_values" translatable="false">
+        <item>ctrl_y</item>
+        <item>ctrl_shift_z</item>
+    </string-array>
+</resources>
