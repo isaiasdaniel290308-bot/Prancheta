@@ -35,8 +35,8 @@ jobs:
         run: |
           mkdir -p out
           find app/build/outputs -name '*.apk' -print
-          APK=$(find app/build/outputs -name '*.apk' | grep -i release | grep -iv unsigned | head -1)
-          [ -z "$APK" ] && APK=$(find app/build/outputs -name '*.apk' | head -1)
+          APK=$(find app/build/outputs -name '*arm64-v8a*release*.apk' | head -1)
+          [ -z "$APK" ] && { echo "APK arm64 não encontrado"; exit 1; }
           cp "$APK" out/Prancheta-build${{ github.run_number }}.apk
           ls -la out
 
