@@ -34,7 +34,10 @@ jobs:
       - name: Preparar APK
         run: |
           mkdir -p out
-          cp app/build/outputs/apk/nonRoot_game/release/*.apk out/Prancheta-build${{ github.run_number }}.apk
+          find app/build/outputs -name '*.apk' -print
+          APK=$(find app/build/outputs -name '*.apk' | grep -i release | grep -iv unsigned | head -1)
+          [ -z "$APK" ] && APK=$(find app/build/outputs -name '*.apk' | head -1)
+          cp "$APK" out/Prancheta-build${{ github.run_number }}.apk
           ls -la out
 
       - uses: actions/upload-artifact@v4
