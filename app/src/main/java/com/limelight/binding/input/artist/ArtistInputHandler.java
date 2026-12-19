@@ -41,6 +41,8 @@ public class ArtistInputHandler {
         void sendKeyCombo(short[] keys);
         void toggleKeyboard();
         void showMenu();
+        /** Aviso curto no topo da tela (ex.: "Desfeito"). */
+        void showToast(String text);
     }
 
     private enum Mode { NONE, PAN, ZOOM, ROTATE, FINISHED }
@@ -475,6 +477,7 @@ public class ArtistInputHandler {
             case 2:
                 host.sendKeyCombo(new short[]{VK_CTRL, VK_Z});
                 feedback(view);
+                if (prefs.artistToast) host.showToast("Desfeito");
                 break;
             case 3:
                 if ("ctrl_shift_z".equals(prefs.artistRedoShortcut)) {
@@ -483,6 +486,7 @@ public class ArtistInputHandler {
                     host.sendKeyCombo(new short[]{VK_CTRL, VK_Y});
                 }
                 feedback(view);
+                if (prefs.artistToast) host.showToast("Refeito");
                 break;
             case 4:
                 host.toggleKeyboard();

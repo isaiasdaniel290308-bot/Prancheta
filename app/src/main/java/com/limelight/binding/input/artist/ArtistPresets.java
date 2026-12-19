@@ -29,6 +29,15 @@ public final class ArtistPresets {
         }
     }
 
+    /** Programa de desenho reconhecido pelo nome do app no Sunshine, ou null. */
+    public static String presetForAppName(String name) {
+        if (name == null) return null;
+        String n = name.toLowerCase(java.util.Locale.ROOT).replace(" ", "");
+        if (n.contains("photoshop")) return PHOTOSHOP;
+        if (n.contains("clipstudio") || n.contains("clippaint") || n.equals("csp")) return CLIP_STUDIO;
+        return null;
+    }
+
     public static String next(String app) {
         return PHOTOSHOP.equals(app) ? CLIP_STUDIO : PHOTOSHOP;
     }

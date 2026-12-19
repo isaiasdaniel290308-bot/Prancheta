@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="category_artist">Prancheta · desenho</string>
+    <string name="category_artist">Desenho</string>
     <string name="title_artist_mode">Modo artista</string>
     <string name="summary_artist_mode">Dedos viram gestos de desenho e nunca chegam ao PC como toque. A caneta continua com pressão e inclinação.</string>
     <string name="title_artist_palm">Rejeição de palma</string>

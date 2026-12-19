@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Prancheta: escolha do programa dos gestos -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/pr_gestures_card"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/pr_card_outline"
+    android:orientation="vertical"
+    android:padding="26dp">
+
+    <TextView
+        style="@style/PranchetaMonoLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Gestos para" />
+
+    <RadioGroup
+        android:id="@+id/pr_app_group"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:background="@drawable/pr_segment_track"
+        android:orientation="horizontal"
+        android:padding="6dp">
+
+        <RadioButton
+            android:id="@+id/pr_app_photoshop"
+            style="@style/PranchetaSegment"
+            android:text="Photoshop" />
+
+        <RadioButton
+            android:id="@+id/pr_app_clip"
+            style="@style/PranchetaSegment"
+            android:layout_marginStart="6dp"
+            android:text="Clip Studio" />
+    </RadioGroup>
+
+    <TextView
+        android:id="@+id/pr_gestures_summary"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:lineSpacingExtra="6dp"
+        android:textColor="@color/paper"
+        android:textSize="16sp" />
+
+    <TextView
+        android:id="@+id/pr_gestures_zoom"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:textColor="@color/muted"
+        android:textSize="14sp" />
+</LinearLayout>

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="#22EDEAE3">
+    <item android:drawable="@drawable/pr_card_outline" />
+</ripple>

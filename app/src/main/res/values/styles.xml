@@ -19,10 +19,127 @@
         <!-- All customizations that are NOT specific to a particular API-level can go here. -->
         <item name="android:windowActionBar">false</item>
         <item name="android:windowNoTitle">true</item>
-        <item name="android:statusBarColor">#1A1A1A</item>
-        <item name="android:navigationBarColor">#1A1A1A</item>
-        <item name="android:colorBackground">#1A1A1A</item>
-        <item name="android:windowBackground">#1A1A1A</item>
+        <item name="android:statusBarColor">@color/ink</item>
+        <item name="android:navigationBarColor">@color/ink</item>
+        <item name="android:colorBackground">@color/ink</item>
+        <item name="android:windowBackground">@color/ink</item>
+        <!-- Prancheta: nanquim e papel -->
+        <item name="android:fontFamily">@font/geist</item>
+        <item name="fontFamily">@font/geist</item>
+        <item name="android:textColorPrimary">@color/paper</item>
+        <item name="android:textColorSecondary">@color/muted</item>
+        <item name="android:textColor">@color/paper</item>
+        <item name="colorPrimary">@color/paper</item>
+        <item name="colorOnPrimary">@color/ink</item>
+        <item name="colorPrimaryContainer">@color/paper</item>
+        <item name="colorOnPrimaryContainer">@color/ink</item>
+        <item name="colorSecondary">@color/paper</item>
+        <item name="colorOnSecondary">@color/ink</item>
+        <item name="colorSecondaryContainer">@color/ink_raised</item>
+        <item name="colorOnSecondaryContainer">@color/paper</item>
+        <item name="colorTertiary">@color/paper</item>
+        <item name="colorAccent">@color/paper</item>
+        <item name="colorSurface">@color/ink</item>
+        <item name="colorOnSurface">@color/paper</item>
+        <item name="colorSurfaceVariant">@color/ink_raised</item>
+        <item name="colorOnSurfaceVariant">@color/muted</item>
+        <item name="colorOutline">@color/line_strong</item>
+        <item name="android:colorControlActivated">@color/paper</item>
+        <item name="colorControlActivated">@color/paper</item>
+        <item name="android:alertDialogTheme">@style/PranchetaDialog</item>
+        <item name="alertDialogTheme">@style/PranchetaDialog</item>
+        <item name="materialAlertDialogTheme">@style/PranchetaDialog</item>
+        <item name="preferenceTheme">@style/PranchetaPreferences</item>
+    </style>
+
+    <style name="PranchetaDialog" parent="ThemeOverlay.MaterialComponents.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/pr_dialog_bg</item>
+        <item name="android:fontFamily">@font/geist</item>
+        <item name="android:textColorPrimary">@color/paper</item>
+        <item name="android:textColorSecondary">@color/muted</item>
+        <item name="android:textColor">@color/paper</item>
+        <item name="colorPrimary">@color/paper</item>
+        <item name="colorAccent">@color/paper</item>
+        <item name="colorSurface">@color/ink</item>
+        <item name="colorOnSurface">@color/paper</item>
+        <item name="android:colorControlActivated">@color/paper</item>
+        <item name="colorControlActivated">@color/paper</item>
+        <item name="buttonBarPositiveButtonStyle">@style/PranchetaDialogButton</item>
+        <item name="buttonBarNegativeButtonStyle">@style/PranchetaDialogButton</item>
+        <item name="buttonBarNeutralButtonStyle">@style/PranchetaDialogButton</item>
+    </style>
+
+    <style name="PranchetaDialogButton" parent="Widget.MaterialComponents.Button.TextButton.Dialog">
+        <item name="android:textColor">@color/paper</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:fontFamily">@font/geist_semibold</item>
+    </style>
+
+    <style name="PranchetaPreferences" parent="PreferenceThemeOverlay">
+        <item name="preferenceCategoryTitleTextAppearance">@style/PranchetaMonoLabel</item>
+        <item name="android:fontFamily">@font/geist</item>
+    </style>
+
+    <style name="PranchetaMonoLabel" parent="">
+        <item name="android:fontFamily">@font/geistmono_regular</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:letterSpacing">0.08</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:textColor">@color/muted</item>
+    </style>
+
+    <style name="PranchetaTitle" parent="">
+        <item name="android:fontFamily">@font/bricolage_extrabold</item>
+        <item name="android:textColor">@color/paper</item>
+        <item name="android:letterSpacing">-0.02</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <style name="PranchetaSegment" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:background">@drawable/pr_segment_item</item>
+        <item name="android:button">@null</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textColor">@color/pr_segment_text</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:fontFamily">@font/geist_semibold</item>
+    </style>
+
+    <style name="PranchetaPillButton" parent="">
+        <item name="android:layout_height">48dp</item>
+        <item name="android:background">@drawable/pr_pill_outline</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingLeft">20dp</item>
+        <item name="android:paddingRight">20dp</item>
+        <item name="android:textColor">@color/paper</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:fontFamily">@font/geist_medium</item>
+        <item name="android:drawablePadding">10dp</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <style name="PranchetaMenuTile" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">80dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:background">@drawable/pr_tile</item>
+        <item name="android:gravity">bottom|start</item>
+        <item name="android:padding">16dp</item>
+        <item name="android:textColor">@color/paper</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <style name="PranchetaCircleButton" parent="">
+        <item name="android:layout_width">48dp</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:background">@drawable/pr_pill_outline</item>
+        <item name="android:scaleType">center</item>
+        <item name="android:padding">0dp</item>
     </style>
 
     <style name="StreamBaseTheme" parent="AppBaseTheme">

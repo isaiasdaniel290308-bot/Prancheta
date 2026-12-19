@@ -333,6 +333,8 @@ public class PreferenceConfiguration {
     // Prancheta (modo artista)
     public boolean artistMode;
     public String artistApp;
+    public boolean artistAutoApp;
+    public boolean artistToast;
     public boolean artistPalmRejection;
     public int artistStylusGraceMs;
     public float artistPalmSizeMm;
@@ -1012,6 +1014,8 @@ private static int getFramePacingValue(Context context) {
         config.artistRedoShortcut = prefs.getString("list_artist_redo", "ctrl_y");
         config.artistHaptics = prefs.getBoolean("checkbox_artist_haptics", true);
         config.artistApp = prefs.getString("list_artist_app", "photoshop");
+        config.artistAutoApp = prefs.getBoolean("checkbox_artist_auto_app", true);
+        config.artistToast = prefs.getBoolean("checkbox_artist_toast", true);
         com.limelight.binding.input.artist.ArtistPresets.apply(config);
 
 

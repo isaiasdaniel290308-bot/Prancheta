@@ -510,6 +510,11 @@ public class Game extends AppCompatActivity implements SurfaceHolder.Callback,
             public void showMenu() {
                 showGameMenu(null);
             }
+
+            @Override
+            public void showToast(String text) {
+                showArtistToast(text);
+            }
         }, prefConfig, getResources().getDisplayMetrics());
 
         panZoomHandler = new PanZoomHandler(
@@ -596,6 +601,15 @@ public class Game extends AppCompatActivity implements SurfaceHolder.Callback,
         }
 
         appName = Game.this.getIntent().getStringExtra(EXTRA_APP_NAME);
+
+        // Prancheta: gestos do programa aberto, pelo nome do app no Sunshine
+        if (prefConfig.artistAutoApp) {
+            String preset = com.limelight.binding.input.artist.ArtistPresets.presetForAppName(appName);
+            if (preset != null) {
+                prefConfig.artistApp = preset;
+                com.limelight.binding.input.artist.ArtistPresets.apply(prefConfig);
+            }
+        }
         pcName = Game.this.getIntent().getStringExtra(EXTRA_PC_NAME);
 
         host = Game.this.getIntent().getStringExtra(EXTRA_HOST);
@@ -3413,8 +3427,57 @@ public class Game extends AppCompatActivity implements SurfaceHolder.Callback,
 
     }
 
+    private TextView artistToastView;
+    private final Runnable hideArtistToast = () -> {
+        if (artistToastView != null) {
+            artistToastView.animate().alpha(0f).setDuration(180).start();
+        }
+    };
+
+    private void showArtistToast(String text) {
+        runOnUiThread(() -> {
+            if (artistToastView == null) {
+                if (!(streamContainer.getParent() instanceof FrameLayout)) return;
+                FrameLayout root = (FrameLayout) streamContainer.getParent();
+                float d = getResources().getDisplayMetrics().density;
+                TextView tv = new TextView(this);
+                tv.setBackgroundResource(R.drawable.pr_pill_paper);
+                tv.setTextColor(getResources().getColor(R.color.ink));
+                tv.setTypeface(androidx.core.content.res.ResourcesCompat.getFont(this, R.font.geist_semibold));
+                tv.setTextSize(15);
+                tv.setGravity(android.view.Gravity.CENTER);
+                tv.setPadding((int) (20 * d), 0, (int) (20 * d), 0);
+                tv.setAlpha(0f);
+                FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(
+                        FrameLayout.LayoutParams.WRAP_CONTENT, (int) (44 * d),
+                        android.view.Gravity.TOP | android.view.Gravity.CENTER_HORIZONTAL);
+                lp.topMargin = (int) (28 * d);
+                root.addView(tv, lp);
+                artistToastView = tv;
+            }
+            artistToastView.setText(text);
+            artistToastView.bringToFront();
+            artistToastView.removeCallbacks(hideArtistToast);
+            artistToastView.animate().alpha(1f).setDuration(120).start();
+            artistToastView.postDelayed(hideArtistToast, 900);
+        });
+    }
+
     public String getArtistAppLabel() {
         return com.limelight.binding.input.artist.ArtistPresets.label(prefConfig.artistApp);
+    }
+
+    public String getArtistApp() {
+        return prefConfig.artistApp;
+    }
+
+    public void setArtistApp(String app) {
+        if (app.equals(prefConfig.artistApp)) return;
+        prefConfig.artistApp = app;
+        com.limelight.binding.input.artist.ArtistPresets.apply(prefConfig);
+        androidx.preference.PreferenceManager.getDefaultSharedPreferences(this)
+                .edit().putString("list_artist_app", app).apply();
+        showArtistToast("Gestos para " + getArtistAppLabel());
     }
 
     public void cycleArtistApp() {

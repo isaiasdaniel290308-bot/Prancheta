@@ -1,22 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="170dp"
-    android:layout_height="220dp">
+<!-- Prancheta: cartão de programa -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/pr_app_card"
+    android:layout_width="240dp"
+    android:layout_height="420dp"
+    android:background="@drawable/pr_card_outline_touch"
+    android:orientation="vertical"
+    android:padding="20dp">
 
-    <androidx.cardview.widget.CardView
+    <FrameLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_margin="10dp"
-        app:cardCornerRadius="12dp"
-        app:cardElevation="8dp"
-        app:cardMaxElevation="8dp">
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="@drawable/pr_art_frame"
+        android:clipToOutline="true"
+        android:outlineProvider="background">
 
         <ImageView
             android:id="@+id/grid_image"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:cropToPadding="false"
+            android:importantForAccessibility="no"
             android:scaleType="centerCrop" />
 
         <RelativeLayout
@@ -26,22 +30,68 @@
 
             <ImageView
                 android:id="@+id/grid_overlay"
-                android:layout_width="50dp"
-                android:layout_height="50dp"
-                android:layout_centerHorizontal="true"
-                android:layout_marginTop="50dp" />
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:layout_centerInParent="true"
+                android:importantForAccessibility="no" />
 
             <TextView
                 android:id="@+id/grid_text"
+                style="@style/PranchetaTitle"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:layout_below="@id/grid_overlay"
-                android:layout_margin="5dp"
-                android:gravity="center|center_vertical"
-                android:background="#00FFFFFF"
-                android:textAlignment="center"
-                android:textSize="18sp" />
-        </RelativeLayout>
+                android:gravity="center"
+                android:padding="12dp"
+                android:textSize="22sp" />
 
-    </androidx.cardview.widget.CardView>
-</RelativeLayout>
+            <TextView
+                android:id="@+id/pr_running_badge"
+                android:layout_width="wrap_content"
+                android:layout_height="28dp"
+                android:layout_margin="12dp"
+                android:background="@drawable/pr_pill_paper"
+                android:fontFamily="@font/geistmono_regular"
+                android:gravity="center"
+                android:letterSpacing="0.06"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:text="ABERTO AGORA"
+                android:textColor="@color/ink"
+                android:textSize="12sp"
+                android:visibility="gone" />
+        </RelativeLayout>
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/pr_app_title"
+        style="@style/PranchetaTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textSize="24sp" />
+
+    <TextView
+        android:id="@+id/pr_app_subtitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textColor="@color/muted"
+        android:textSize="14sp" />
+
+    <TextView
+        android:id="@+id/pr_app_action"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_marginTop="14dp"
+        android:background="@drawable/pr_pill_outline"
+        android:duplicateParentState="true"
+        android:fontFamily="@font/geist_semibold"
+        android:gravity="center"
+        android:text="Abrir"
+        android:textColor="@color/paper"
+        android:textSize="16sp" />
+</LinearLayout>

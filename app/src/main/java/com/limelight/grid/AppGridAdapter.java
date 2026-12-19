@@ -172,7 +172,35 @@ public class AppGridAdapter extends GenericGridAdapter<AppView.AppObject> {
         // Let the cached asset loader handle it
         loader.populateImageView(obj.app, imgView, txtView);
 
-        if (obj.isRunning) {
+        // Prancheta: título, rótulo e destaque do programa aberto
+        TextView title = parentView.findViewById(R.id.pr_app_title);
+        TextView subtitle = parentView.findViewById(R.id.pr_app_subtitle);
+        TextView action = parentView.findViewById(R.id.pr_app_action);
+        View badge = parentView.findViewById(R.id.pr_running_badge);
+        android.content.res.Resources res = parentView.getResources();
+        if (title != null) {
+            title.setText(obj.app.getAppName());
+            title.setTextColor(res.getColor(obj.isRunning ? R.color.ink : R.color.paper));
+        }
+        if (subtitle != null) {
+            String preset = com.limelight.binding.input.artist.ArtistPresets.presetForAppName(obj.app.getAppName());
+            subtitle.setText(preset != null
+                    ? "Gestos do " + com.limelight.binding.input.artist.ArtistPresets.label(preset) + " entram sozinhos"
+                    : "Usa o programa escolhido no início");
+            subtitle.setTextColor(res.getColor(obj.isRunning ? R.color.muted_on_paper : R.color.muted));
+        }
+        if (action != null) {
+            action.setText(obj.isRunning ? "Voltar ao desenho" : "Abrir");
+            action.setBackgroundResource(obj.isRunning ? R.drawable.pr_pill_ink : R.drawable.pr_pill_outline);
+        }
+        if (title != null) {
+            parentView.setBackgroundResource(obj.isRunning ? R.drawable.pr_card_paper : R.drawable.pr_card_outline_touch);
+        }
+        if (badge != null) {
+            badge.setVisibility(obj.isRunning ? View.VISIBLE : View.GONE);
+        }
+
+        if (obj.isRunning && badge == null) {
             // Show the play button overlay
             overlayView.setImageResource(R.drawable.ic_play);
             overlayView.setVisibility(View.VISIBLE);

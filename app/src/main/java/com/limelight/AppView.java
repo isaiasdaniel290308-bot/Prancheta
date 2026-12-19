@@ -305,6 +305,10 @@ public class AppView extends AppCompatActivity implements AdapterFragmentCallbac
         UiHelper.setLocale(this);
 
         setContentView(R.layout.activity_app_view);
+        View prBack = findViewById(R.id.pr_back);
+        if (prBack != null) {
+            prBack.setOnClickListener(v -> finish());
+        }
 
         // Allow floating expanded PiP overlays while browsing apps
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {

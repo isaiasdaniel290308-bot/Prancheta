@@ -24,6 +24,20 @@
             android:title="@string/title_artist_app"
             app:useSimpleSummaryProvider="true"
             app:iconSpaceReserved="false" />
+        <CheckBoxPreference
+            android:defaultValue="true"
+            android:dependency="checkbox_artist_mode"
+            android:key="checkbox_artist_auto_app"
+            android:summary="Usa os gestos do Photoshop ou do Clip Studio conforme o programa aberto pelo Prancheta"
+            android:title="Trocar sozinho pelo programa aberto"
+            app:iconSpaceReserved="false" />
+        <CheckBoxPreference
+            android:defaultValue="true"
+            android:dependency="checkbox_artist_mode"
+            android:key="checkbox_artist_toast"
+            android:summary="Mostra “Desfeito” e “Refeito” no topo da tela"
+            android:title="Aviso ao desfazer e refazer"
+            app:iconSpaceReserved="false" />
         <Preference
             android:key="artist_gestures_info"
             android:selectable="false"

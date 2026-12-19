@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Prancheta: nanquim e papel -->
+    <color name="ink">#0C0C0B</color>
+    <color name="paper">#EDEAE3</color>
+    <color name="ink_raised">#1A1A18</color>
+    <color name="ink_card">#161615</color>
+    <color name="line">#2A2927</color>
+    <color name="line_strong">#3A3936</color>
+    <color name="muted">#A8A49B</color>
+    <color name="muted_on_paper">#44423D</color>
+    <color name="paper_soft">#D6D2C9</color>
+</resources>

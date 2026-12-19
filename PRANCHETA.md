@@ -18,3 +18,9 @@ Fork do [Artemis](https://github.com/ClassicOldSong/moonlight-android) (Moonligh
 Ajustes em Configurações → **Prancheta · desenho**.
 
 A caneta usa os eventos de caneta do Sunshine (pressão e inclinação). Em hosts sem suporte a caneta, ela vira mouse.
+
+## Interface
+Visual "nanquim e papel": preto e branco, sem cor de destaque (a cor fica para o desenho). Fontes Bricolage Grotesque e Geist (licença OFL, em `licenses/`).
+- Início com cartões de PC e a escolha "Gestos para".
+- Programas em cartões; o aberto fica em destaque. Photoshop e Clip Studio trocam os gestos sozinhos.
+- Menu de 5 dedos como painel lateral; aviso "Desfeito"/"Refeito" no topo.

@@ -288,9 +288,6 @@ public class GameMenu implements Game.GameMenuCallbacks {
     public void showMenu(GameInputDevice device) {
         List<MenuOption> options = new ArrayList<>();
 
-        options.add(new MenuOption("Gestos para: " + game.getArtistAppLabel() + " (trocar)", true,
-                game::cycleArtistApp));
-
         options.add(new MenuOption(getString(R.string.game_menu_disconnect), game::disconnect));
 
         options.add(new MenuOption(getString(R.string.game_menu_quit_session), game::quit));
@@ -333,7 +330,65 @@ public class GameMenu implements Game.GameMenuCallbacks {
 
         options.add(new MenuOption(getString(R.string.game_menu_cancel), null));
 
-        showMenuDialog(getString(R.string.quick_menu_title), options.toArray(new MenuOption[options.size()]));
+        showPranchetaMenu(options.toArray(new MenuOption[options.size()]));
+    }
+
+    /** Prancheta: painel lateral no lugar da lista de opções. */
+    private void showPranchetaMenu(MenuOption[] allOptions) {
+        int themeResId = game.getApplicationInfo().theme;
+        Context themedContext = new ContextThemeWrapper(dialogScreenContext, themeResId);
+        View panel = android.view.LayoutInflater.from(themedContext).inflate(R.layout.pr_game_menu, null);
+
+        android.widget.RadioGroup group = panel.findViewById(R.id.pr_menu_app_group);
+        group.check(com.limelight.binding.input.artist.ArtistPresets.CLIP_STUDIO.equals(game.getArtistApp())
+                ? R.id.pr_menu_clip : R.id.pr_menu_photoshop);
+        group.setOnCheckedChangeListener((g, id) -> game.setArtistApp(id == R.id.pr_menu_clip
+                ? com.limelight.binding.input.artist.ArtistPresets.CLIP_STUDIO
+                : com.limelight.binding.input.artist.ArtistPresets.PHOTOSHOP));
+
+        panel.findViewById(R.id.pr_menu_close).setOnClickListener(v -> hideMenu());
+        panel.findViewById(R.id.pr_menu_resume).setOnClickListener(v -> hideMenu());
+        panel.findViewById(R.id.pr_menu_keyboard).setOnClickListener(v -> {
+            hideMenu();
+            run(new MenuOption("", true, game::toggleKeyboard));
+        });
+        panel.findViewById(R.id.pr_menu_paste).setOnClickListener(v -> {
+            hideMenu();
+            run(new MenuOption("", true, () -> game.sendClipboard(true)));
+        });
+        panel.findViewById(R.id.pr_menu_keys).setOnClickListener(v -> {
+            hideMenu();
+            showSpecialKeysMenu();
+        });
+        panel.findViewById(R.id.pr_menu_more).setOnClickListener(v -> {
+            hideMenu();
+            showMenuDialog(getString(R.string.quick_menu_title), allOptions);
+        });
+        panel.findViewById(R.id.pr_menu_disconnect).setOnClickListener(v -> {
+            hideMenu();
+            game.disconnect();
+        });
+        panel.findViewById(R.id.pr_menu_quit).setOnClickListener(v -> {
+            hideMenu();
+            game.quit();
+        });
+
+        if (currentDialog != null) {
+            currentDialog.dismiss();
+        }
+        AlertDialog.Builder builder = new AlertDialog.Builder(themedContext);
+        builder.setView(panel);
+        builder.setOnCancelListener(dialog -> hideMenu());
+        currentDialog = builder.show();
+
+        Window window = currentDialog.getWindow();
+        if (window != null) {
+            float d = game.getResources().getDisplayMetrics().density;
+            window.setBackgroundDrawableResource(R.drawable.pr_menu_panel);
+            window.setGravity(android.view.Gravity.END | android.view.Gravity.FILL_VERTICAL);
+            window.setLayout((int) (468 * d), android.view.ViewGroup.LayoutParams.MATCH_PARENT);
+            window.setDimAmount(0.55f);
+        }
     }
 
     @Override
