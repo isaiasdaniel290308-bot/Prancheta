@@ -1,0 +1,50 @@
+From 1f83e293f19b0805207132ea59e91121f24d4f3f Mon Sep 17 00:00:00 2001
+From: Prancheta <prancheta@users.noreply.github.com>
+Date: Sun, 20 Dec 2026 01:56:39 +0000
+Subject: [PATCH] =?UTF-8?q?Prancheta:=20caneta=20sem=20pontos=20perdidos?=
+ =?UTF-8?q?=20(confi=C3=A1vel=20e=20sem=20juntar)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ src/InputStream.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/src/InputStream.c b/src/InputStream.c
+index e61e2be..4595043 100644
+--- a/src/InputStream.c
++++ b/src/InputStream.c
+@@ -58,6 +58,8 @@ static struct {
+ #define CONTROLLER_BATCHING_INTERVAL_MS 1
+ #define MOUSE_BATCHING_INTERVAL_MS 1
+ #define PEN_BATCHING_INTERVAL_MS 1
++// Prancheta: 0 = não descartar pontos da caneta juntando vários num só
++#define PEN_COALESCING 0
+ 
+ // Don't batch up/down/cancel events
+ #define TOUCH_EVENT_IS_BATCHABLE(x) ((x) == LI_TOUCH_EVENT_HOVER || (x) == LI_TOUCH_EVENT_MOVE)
+@@ -512,7 +514,8 @@ static void inputSendThreadProc(void* context) {
+             lastMousePacketTime = now;
+         }
+         // If it's a pen packet, we should only send the latest move or hover events
+-        else if (holder->packet.header.magic == LE32(SS_PEN_MAGIC) && TOUCH_EVENT_IS_BATCHABLE(holder->packet.pen.eventType)) {
++        // Prancheta: a caneta não é juntada — cada ponto do traço vai para o PC
++        else if (PEN_COALESCING && holder->packet.header.magic == LE32(SS_PEN_MAGIC) && TOUCH_EVENT_IS_BATCHABLE(holder->packet.pen.eventType)) {
+             uint64_t now = PltGetMillis();
+ 
+             // Delay for batching if required
+@@ -1373,7 +1376,9 @@ int LiSendPenEvent(uint8_t eventType, uint8_t toolType, uint8_t penButtons,
+ 
+     // Allow move and hover events to be dropped if a newer one arrives (if no buttons changed),
+     // but don't allow state changing events like up/down/leave events to be dropped.
+-    holder->enetPacketFlags = (TOUCH_EVENT_IS_BATCHABLE(eventType) && !(penButtons ^ currentPenButtonState)) ? 0 : ENET_PACKET_FLAG_RELIABLE;
++    // Prancheta: movimento da caneta vai como confiável (se cair no Wi-Fi, é reenviado),
++    // para o traço chegar inteiro no programa de desenho em vez de pular pontos
++    holder->enetPacketFlags = ENET_PACKET_FLAG_RELIABLE;
+     currentPenButtonState = penButtons;
+ 
+     holder->packet.pen.header.size = BE32(sizeof(SS_PEN_PACKET) - sizeof(uint32_t));
+-- 
+2.43.0
+

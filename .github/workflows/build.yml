@@ -26,6 +26,13 @@ jobs:
       - name: Instalar NDK
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;27.0.12077973" > /dev/null
 
+      - name: Aplicar ajustes de rede da caneta (moonlight-common-c)
+        run: |
+          for p in patches-rede/*.patch; do
+            echo "## aplicando $p"
+            git -C app/src/main/jni/moonlight-core/moonlight-common-c apply --verbose "$GITHUB_WORKSPACE/$p"
+          done
+
       - name: Compilar APK
         run: |
           chmod +x gradlew

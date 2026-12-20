@@ -2575,6 +2575,11 @@ public class Game extends AppCompatActivity implements SurfaceHolder.Callback,
             normalizedX=normalized[0];
             normalizedY=normalized[1];
         }
+        return normalizeStreamXY(view, normalizedX, normalizedY);
+    }
+
+    // Prancheta: mesma normalização, para qualquer ponto cru (inclusive amostras históricas da caneta)
+    private float[] normalizeStreamXY(View view, float normalizedX, float normalizedY) {
         // For the containing background view, we must subtract the origin
         // of the StreamView to get video-relative coordinates.
         if (view != streamContainer) {
@@ -2725,6 +2730,44 @@ public class Game extends AppCompatActivity implements SurfaceHolder.Callback,
                 getRotationDegrees(event, pointerIndex), tiltDegrees) != MoonBridge.LI_ERR_UNSUPPORTED;
     }
 
+    // Prancheta: a S Pen lê a posição várias vezes por quadro e o Android entrega essas leituras
+    // juntas, como "histórico" do mesmo evento. O Artemis mandava só a última e o traço chegava ao PC
+    // com buracos (o programa de desenho ligava os pontos com retas). Aqui vão todas, em ordem.
+    private boolean sendPenHistoryForPointer(View view, MotionEvent event, byte eventType, byte toolType, int pointerIndex) {
+        final int historySize = event.getHistorySize();
+        if (historySize == 0 || prefConfig.enableTouchSensitivity) {
+            return true;
+        }
+
+        byte penButtons = 0;
+        if ((event.getButtonState() & MotionEvent.BUTTON_STYLUS_PRIMARY) != 0) {
+            penButtons |= MoonBridge.LI_PEN_BUTTON_PRIMARY;
+        }
+        if ((event.getButtonState() & MotionEvent.BUTTON_STYLUS_SECONDARY) != 0) {
+            penButtons |= MoonBridge.LI_PEN_BUTTON_SECONDARY;
+        }
+
+        InputDevice dev = event.getDevice();
+        final boolean hasTilt = dev != null && dev.getMotionRange(MotionEvent.AXIS_TILT, event.getSource()) != null;
+        final float[] contactArea = getStreamViewNormalizedContactArea(event, pointerIndex);
+        final short rotation = getRotationDegrees(event, pointerIndex);
+
+        for (int h = 0; h < historySize; h++) {
+            float[] xy = normalizeStreamXY(view, event.getHistoricalX(pointerIndex, h), event.getHistoricalY(pointerIndex, h));
+            byte tilt = hasTilt
+                    ? (byte) Math.toDegrees(event.getHistoricalAxisValue(MotionEvent.AXIS_TILT, pointerIndex, h))
+                    : MoonBridge.LI_TILT_UNKNOWN;
+            if (conn.sendPenEvent(eventType, toolType, penButtons,
+                    xy[0], xy[1],
+                    event.getHistoricalPressure(pointerIndex, h),
+                    contactArea[0], contactArea[1],
+                    rotation, tilt) == MoonBridge.LI_ERR_UNSUPPORTED) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     private static byte convertToolTypeToStylusToolType(MotionEvent event, int pointerIndex) {
         switch (event.getToolType(pointerIndex)) {
             case MotionEvent.TOOL_TYPE_ERASER:
@@ -2756,6 +2799,11 @@ public class Game extends AppCompatActivity implements SurfaceHolder.Callback,
                     handledStylusEvent = true;
                 }
 
+                // Prancheta: primeiro os pontos intermediários deste quadro, depois o atual
+                if (eventType == MoonBridge.LI_TOUCH_EVENT_MOVE &&
+                        !sendPenHistoryForPointer(view, event, eventType, toolType, i)) {
+                    return false;
+                }
                 if (!sendPenEventForPointer(view, event, eventType, toolType, i)) {
                     // Pen events aren't supported by the host
                     return false;
