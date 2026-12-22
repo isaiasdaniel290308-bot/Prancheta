@@ -28,3 +28,4 @@ Visual "nanquim e papel": preto e branco, sem cor de destaque (a cor fica para o
 ## Conexão e atraso
 - **Cabo primeiro:** com a Ancoragem USB ligada, o app procura o PC na ponta do cabo e usa esse caminho mesmo com o Wi-Fi ligado. O cartão do PC, o aviso ao conectar e o menu de 5 dedos dizem "cabo" ou "Wi-Fi".
 - **Quadro na hora:** no modo artista, cada quadro vai para a tela assim que é decodificado. O Artemis força o modo equilibrado, que espera um ciclo da tela. Dá para desligar em Configurações → Desenho.
+- **Todos os pontos da caneta:** o Sunshine junta os pontos que chegam em rajada e guarda só o último, e a curva sai em linha quebrada. Cada ponto vai com uma marca que impede isso (`PenPointMark`). Não precisa mudar nada no Sunshine.
