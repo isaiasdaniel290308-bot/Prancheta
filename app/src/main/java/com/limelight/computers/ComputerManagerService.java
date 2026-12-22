@@ -624,7 +624,40 @@ public class ComputerManagerService extends Service {
         tuple.pollingThread.start();
     }
 
+    // Prancheta: se o PC responde pelo cabo USB, usa o cabo, mesmo com o Wi-Fi ligado
+    private ComputerDetails pollPcOnCable(ComputerDetails details) throws InterruptedException {
+        // Sem UUID ainda não sabemos qual PC é (ex.: adicionando outro PC pelo IP)
+        if (details.uuid == null) {
+            return null;
+        }
+
+        int port = details.localAddress != null ? details.localAddress.port :
+                details.manualAddress != null ? details.manualAddress.port : NvHTTP.DEFAULT_HTTP_PORT;
+        List<String> hosts = CableLink.hostsOnCable(port);
+        for (String host : hosts) {
+            ComputerDetails.AddressTuple address = new ComputerDetails.AddressTuple(host, port);
+            ComputerDetails polled = tryPollIp(details, address);
+            if (polled != null) {
+                polled.activeAddress = address;
+                if (details.localAddress != null) {
+                    // Guarda o endereço do Wi-Fi para quando o cabo sair
+                    polled.localAddress = null;
+                }
+                return polled;
+            }
+        }
+        if (!hosts.isEmpty()) {
+            CableLink.forgetHosts();
+        }
+        return null;
+    }
+
     private ComputerDetails parallelPollPc(ComputerDetails details) throws InterruptedException {
+        ComputerDetails onCable = pollPcOnCable(details);
+        if (onCable != null) {
+            return onCable;
+        }
+
         ParallelPollTuple localInfo = new ParallelPollTuple(details.localAddress, details);
         ParallelPollTuple manualInfo = new ParallelPollTuple(details.manualAddress, details);
         ParallelPollTuple remoteInfo = new ParallelPollTuple(details.remoteAddress, details);

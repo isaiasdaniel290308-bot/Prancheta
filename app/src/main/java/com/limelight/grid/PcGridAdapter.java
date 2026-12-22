@@ -9,6 +9,7 @@ import android.widget.TextView;
 
 import com.limelight.PcView;
 import com.limelight.R;
+import com.limelight.computers.CableLink;
 import com.limelight.nvstream.http.ComputerDetails;
 import com.limelight.nvstream.http.PairingManager;
 import com.limelight.preferences.PreferenceConfiguration;
@@ -82,7 +83,9 @@ public class PcGridAdapter extends GenericGridAdapter<PcView.ComputerObject> {
             hintText = "Toque para parear e digite o PIN no Sunshine.";
             actionText = "Parear  →";
         } else {
-            statusText = "Pronto";
+            CableLink.Kind link = obj.details.activeAddress == null ? null :
+                    CableLink.kindOf(obj.details.activeAddress.address);
+            statusText = link == null ? "Pronto" : link == CableLink.Kind.CABLE ? "Pronto · cabo" : "Pronto · Wi-Fi";
             hintText = "Só a caneta desenha. A palma fica fora do PC.";
             actionText = "Abrir programas  →";
         }

@@ -24,3 +24,7 @@ Visual "nanquim e papel": preto e branco, sem cor de destaque (a cor fica para o
 - Início com cartões de PC e a escolha "Gestos para".
 - Programas em cartões; o aberto fica em destaque. Photoshop e Clip Studio trocam os gestos sozinhos.
 - Menu de 5 dedos como painel lateral; aviso "Desfeito"/"Refeito" no topo.
+
+## Conexão e atraso
+- **Cabo primeiro:** com a Ancoragem USB ligada, o app procura o PC na ponta do cabo e usa esse caminho mesmo com o Wi-Fi ligado. O cartão do PC, o aviso ao conectar e o menu de 5 dedos dizem "cabo" ou "Wi-Fi".
+- **Quadro na hora:** no modo artista, cada quadro vai para a tela assim que é decodificado. O Artemis força o modo equilibrado, que espera um ciclo da tela. Dá para desligar em Configurações → Desenho.

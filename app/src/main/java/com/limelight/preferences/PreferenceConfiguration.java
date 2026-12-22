@@ -335,6 +335,7 @@ public class PreferenceConfiguration {
     public String artistApp;
     public boolean artistAutoApp;
     public boolean artistToast;
+    public boolean artistInstantFrames;
     public boolean artistPalmRejection;
     public int artistStylusGraceMs;
     public float artistPalmSizeMm;
@@ -1016,6 +1017,7 @@ private static int getFramePacingValue(Context context) {
         config.artistApp = prefs.getString("list_artist_app", "photoshop");
         config.artistAutoApp = prefs.getBoolean("checkbox_artist_auto_app", true);
         config.artistToast = prefs.getBoolean("checkbox_artist_toast", true);
+        config.artistInstantFrames = prefs.getBoolean("checkbox_artist_instant_frames", true);
         com.limelight.binding.input.artist.ArtistPresets.apply(config);
 
 

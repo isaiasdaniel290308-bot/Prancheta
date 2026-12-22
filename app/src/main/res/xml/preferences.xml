@@ -34,6 +34,13 @@
         <CheckBoxPreference
             android:defaultValue="true"
             android:dependency="checkbox_artist_mode"
+            android:key="checkbox_artist_instant_frames"
+            android:summary="Menos atraso entre a caneta e o traço. Desligue se vídeos ficarem tremidos."
+            android:title="Mostrar cada quadro na hora"
+            app:iconSpaceReserved="false" />
+        <CheckBoxPreference
+            android:defaultValue="true"
+            android:dependency="checkbox_artist_mode"
             android:key="checkbox_artist_toast"
             android:summary="Mostra “Desfeito” e “Refeito” no topo da tela"
             android:title="Aviso ao desfazer e refazer"

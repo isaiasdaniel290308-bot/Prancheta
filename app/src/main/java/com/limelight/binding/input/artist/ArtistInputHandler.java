@@ -159,6 +159,12 @@ public class ArtistInputHandler {
             case MotionEvent.ACTION_CANCEL:
                 stylusDown = false;
                 break;
+            case MotionEvent.ACTION_POINTER_UP:
+                // A caneta subiu com a palma ainda na tela
+                if (isStylusTool(event.getToolType(event.getActionIndex()))) {
+                    stylusDown = false;
+                }
+                break;
         }
     }
 

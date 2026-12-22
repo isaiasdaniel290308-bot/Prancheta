@@ -12,6 +12,7 @@ import com.limelight.binding.PlatformBinding;
 import com.limelight.binding.audio.AndroidAudioRenderer;
 import com.limelight.binding.input.ControllerHandler;
 import com.limelight.binding.input.artist.ArtistInputHandler;
+import com.limelight.computers.CableLink;
 import com.limelight.binding.input.GameInputDevice;
 import com.limelight.binding.input.KeyboardTranslator;
 import com.limelight.binding.input.capture.InputCaptureManager;
@@ -737,7 +738,12 @@ public class Game extends AppCompatActivity implements SurfaceHolder.Callback,
 
 // --- latency profile selection ---
         try {
-            if (prefConfig != null && prefConfig.preferLowerDelays) {
+            if (prefConfig.artistMode && prefConfig.artistInstantFrames) {
+                // Prancheta: o Artemis força o modo equilibrado, que segura cada quadro por um ciclo da tela
+                decoderRenderer.setPresentNow(true);
+                prefConfig.framePacing = PreferenceConfiguration.FRAME_PACING_MIN_LATENCY;
+                LimeLog.info("Prancheta: quadro na hora, pacing=MIN_LATENCY");
+            } else if (prefConfig != null && prefConfig.preferLowerDelays) {
                 // Intermediate: more responsive than Balanced but not 0 µs
                 decoderRenderer.setPreferLowerDelays(true);
                 decoderRenderer.setPreferLowerDelaysTimeoutUs(500);  // 0.5 ms
@@ -3482,7 +3488,21 @@ public class Game extends AppCompatActivity implements SurfaceHolder.Callback,
         }
     };
 
+    /** "cabo", "Wi-Fi" ou null, conforme a rede por onde passa esta transmissão. */
+    public String getLinkLabel() {
+        CableLink.Kind kind = CableLink.kindOf(host);
+        return kind == null ? null : kind == CableLink.Kind.CABLE ? "cabo" : "Wi-Fi";
+    }
+
+    public String getPcName() {
+        return pcName;
+    }
+
     private void showArtistToast(String text) {
+        showArtistToast(text, 900);
+    }
+
+    private void showArtistToast(String text, int durationMs) {
         runOnUiThread(() -> {
             if (artistToastView == null) {
                 if (!(streamContainer.getParent() instanceof FrameLayout)) return;
@@ -3507,7 +3527,7 @@ public class Game extends AppCompatActivity implements SurfaceHolder.Callback,
             artistToastView.bringToFront();
             artistToastView.removeCallbacks(hideArtistToast);
             artistToastView.animate().alpha(1f).setDuration(120).start();
-            artistToastView.postDelayed(hideArtistToast, 900);
+            artistToastView.postDelayed(hideArtistToast, durationMs);
         });
     }
 
@@ -3896,6 +3916,13 @@ public class Game extends AppCompatActivity implements SurfaceHolder.Callback,
                 setupOverlayToggleButton();
 
                 hideSystemUi(1000);
+
+                if (prefConfig.artistMode) {
+                    String link = getLinkLabel();
+                    if (link != null) {
+                        showArtistToast("Conectado pelo " + link, 2500);
+                    }
+                }
 
                 if (prefConfig.preventPacketLoss) {
                     timerHandler.postDelayed(backgroundPing, 1000);

@@ -339,6 +339,12 @@ public class GameMenu implements Game.GameMenuCallbacks {
         Context themedContext = new ContextThemeWrapper(dialogScreenContext, themeResId);
         View panel = android.view.LayoutInflater.from(themedContext).inflate(R.layout.pr_game_menu, null);
 
+        String link = game.getLinkLabel();
+        if (game.getPcName() != null) {
+            ((android.widget.TextView) panel.findViewById(R.id.pr_menu_label))
+                    .setText(link == null ? game.getPcName() : game.getPcName() + " · " + link);
+        }
+
         android.widget.RadioGroup group = panel.findViewById(R.id.pr_menu_app_group);
         group.check(com.limelight.binding.input.artist.ArtistPresets.CLIP_STUDIO.equals(game.getArtistApp())
                 ? R.id.pr_menu_clip : R.id.pr_menu_photoshop);
