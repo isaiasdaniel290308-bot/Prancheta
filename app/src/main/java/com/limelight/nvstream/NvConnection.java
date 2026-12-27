@@ -575,14 +575,14 @@ public class NvConnection {
         }
     }
 
-    // Prancheta: marca que muda a cada ponto da caneta (ver PenPointMark)
+    // Prancheta: marca que muda a cada ponto do traço (ver PenPointMark)
     private final PenPointMark penPointMark = new PenPointMark();
 
     public int sendPenEvent(byte eventType, byte toolType, byte penButtons, float x, float y,
                             float pressureOrDistance, float contactAreaMajor, float contactAreaMinor,
                             short rotation, byte tilt) {
         if (!isMonkey) {
-            return MoonBridge.sendPenEvent(eventType, toolType, penPointMark.mark(eventType, penButtons), x, y, pressureOrDistance,
+            return MoonBridge.sendPenEvent(eventType, penPointMark.tool(eventType, toolType), penButtons, x, y, pressureOrDistance,
                     contactAreaMajor, contactAreaMinor, rotation, tilt);
         }
         else {
